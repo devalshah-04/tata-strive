@@ -1,0 +1,43 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+
+# credentials and secrets
+*.pem
+*.key
+**/credentials.json
+**/service-account*.json
+backend/static/auth/
+**/google-credentials.json
+**/gcloud-credentials.json
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+backend/stable-arch-473411-c2-f7ca4236f5dc.json
