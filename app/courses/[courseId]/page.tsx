@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
 
+
 type CourseDetails = {
   id: string
   title: string
@@ -44,6 +45,7 @@ export default function CourseDashboardPage() {
   const params = useParams()
   const courseId = String(params.courseId)
   const { data } = useSWR<CourseDetails>(`/api/courses/${courseId}`, fetcher)
+  const { data: gcpData, error: gcpError } = useSWR(`/api/courses/${courseId}/gcp`, fetcher)
   const [studentId, setStudentId] = useState<string | undefined>(undefined)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null)
@@ -70,7 +72,18 @@ export default function CourseDashboardPage() {
           {/* <Button variant="outline">Upload Materials</Button> */}
         </div>
       </header>
-
+      <Card>
+        <CardHeader>
+          <CardTitle>GCP Data</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {gcpError && <div className="text-red-500">Error loading GCP data</div>}
+          {!gcpData && <div>Loading GCP data...</div>}
+          {gcpData && (
+            <pre className="text-xs bg-muted p-2 rounded">{JSON.stringify(gcpData, null, 2)}</pre>
+          )}
+        </CardContent>
+      </Card>
       <Tabs defaultValue="overview">
         <TabsList className="mb-3">
           <TabsTrigger value="overview">Overview</TabsTrigger>
